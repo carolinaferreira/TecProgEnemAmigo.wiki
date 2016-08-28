@@ -187,7 +187,7 @@ end
 ## 3. Methods:
 ###### [Summary](#summary3)
 
-* Methods must be written in Snake Case all in lower case.
+* Methods must be written in Snake Case all in lower case.<br />
   def rate_comment
 
 <a name="head4"></a>
