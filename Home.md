@@ -35,7 +35,7 @@ class CompanyDenunciation < ActiveRecord::Base
 end
 ```
 ```ruby
-class Evaluation < ActiveRecord::Base
+class Notification < ActiveRecord::Base
 end
 ```
 ```ruby
@@ -45,64 +45,99 @@ end
 ### 1.2. Snake Case:** Since this is the difference that with snake case letters, and is used in the statements:
 Attributes
 ```ruby
-	has_many :company_denunciations
-	has_many :topic_comments
-	has_many :company_denunciations
+	has_many :active_battles
+  has_many :passive_battles
+  has_many :won_battles
 ```
 
 ### 1.3. There should always be a line break after the class declaration, and before the end of the class (the last end) .
 ```ruby
 class CommentsController < ApplicationController
 
-	def create
-		comment = Comment.create(comment_params)
-		redirect_to Topic.find(params[:comment][:topic_id])
-	end
+  before_action :authenticate_user
+  before_action :verify_user_permission, only: [:destroy, :edit]
 
-	def edit
-		comment = Comment.find(params[:comment][:comment_id])
-		edit_comment_params(comment)
-		redirect_to Topic.find(comment.topic_id)
-	end
+  def new
+    @comment = Comment.new
+  end
 
-	def destroy
-		comment = Comment.find(params[:format])
-		topic = comment.topic_id
-		comment.denunciations.delete_all
-		comment.destroy
-		redirect_to Topic.find(topic)
-	end
-	
+  def create
+    @comment = Comment.new(comment_params)
+    @comment.user_id = current_user.id
+    @comment.post_id = params[:post_id]
+    if @comment.save
+      flash[:success] = "Seu comentário foi criado com sucesso"
+      redirect_to Topic.find(session[:topic_id])
+    else
+      redirect_to new_post_comment_path(params[:post_id])
+    end
+  end
 
-	private
-		def comment_params
-			params[:comment].permit(:description, :user_id, :topic_id)
-		end
+  def edit
+    @comment = Comment.find(params[:comment_id])
+  end
 
-		def edit_comment_params(comment)
-			comment.update_attributes(:description => params[:comment][:new_description])
-		End
+  def update
+    @comment = Comment.find(params[:comment_id])
+    if @comment.update_attributes(comment_params)
+      flash[:success] = "Seu comentário foi atualizado com sucesso"
+      redirect_to Topic.find(session[:topic_id])
+    else
+      redirect_to edit_post_comment_path(session[:topic_id])
+    end
+  end
 
-end	
+  def rate_comment
+    render nothing: true
+    comment = Comment.find(params[:id])
+
+    if not comment.user_ratings.include? current_user.id
+      comment.user_ratings.push(current_user.id)
+      comment.save
+    else
+      redirect_to_back(root_path)
+    end
+  end
+
+  def destroy
+    @comment = Comment.find(params[:comment_id])
+    @comment.destroy
+    flash[:success] = "Comentário deletado com sucesso"
+    redirect_to Topic.find(session[:topic_id])
+  end
+
+  def show
+    @comment = Comment.find(params[:id])
+  end
+
+  private
+
+  def comment_params
+    params.require(:comment).permit(:content)
+  end
+
+end
 ```
 ### 1.4. Never abbreviate the names, they help to know what’s happening in the code, even when the name become large.
 #### Wrong
 ```ruby
-@total_ev
-@company_att
+@battle_ans
+@pending_bat
 ```
 #### Right
 ```ruby
-@total_evaluations
-@company_attributes
+@battle_answer_notification
+@pending_battles
 ```
 ### 1.5. There’s no case to use variables like ‘i’ or ‘j’. All variables must have an association to its context, like the following example (using an each-do):
 ```ruby
-def update_company_user(companies)
-  		companies.each do |company|
-  			company.update_attributes(authenticated: false)
-  		end	
-  	end
+def read
+    render :nothing => true
+    @notifications = current_user.notifications.where(visualized: false)
+    @notifications.each do |notification|
+       notification.update_attribute(:visualized, true)
+    end
+  end
 ```
 ### 1.6. There should always be a space before and after the inheritance. 
 Example: CreateUsers < ActiveRecord::Migration
