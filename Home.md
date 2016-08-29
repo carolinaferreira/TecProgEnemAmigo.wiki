@@ -45,7 +45,7 @@ end
 ### 1.2. Snake Case:** Since this is the difference that with snake case letters, and is used in the statements:
 Attributes
 ```ruby
-	has_many :active_battles
+  has_many :active_battles
   has_many :passive_battles
   has_many :won_battles
 ```
@@ -146,7 +146,7 @@ Example: CreateUsers < ActiveRecord::Migration
 ## 2. Indent Style, braces and operators:
 ###### [Summary](#summary2)
 
-* The use of braces in ruby is optional, though it might not be used in the project. In operators, all of then ‘(‘ , ‘{‘, ‘[‘, ‘=’, ‘<’, ‘-’, ‘+’ don’t use space before and after the parameter.
+* The use of braces in ruby is optional, though it might not be used in the project. In operators, all of then ‘(‘,')' , ‘{‘, '}', ‘[‘, ']' don’t use space before and after the parameter and  ‘=’, ‘<’, '>', ‘-’, ‘+’, ‘*’, ‘/’ use space before and after.
 
 ```ruby
 def update
@@ -164,21 +164,30 @@ def update
 * To better read and understand the code, the use of two spaces for instructions that are related will be adopted as the standard of indentation. Each line will have a limit of 120 characters to be used.
 ```ruby
 
-class ParsersController < ApplicationController
+class SessionsController < ApplicationController
+  def new
+    @home_page = true
+  end
 
-	def upload
-		document = params[:document]
-		if document
-			File.open(Rails.root.join('public', 'csv', 'file.csv'), 'wb') do |file|
-				file.write(document.read)
-			end
-			Parser.save_data('public/csv/file.csv')
-			redirect_to 'http://0.0.0.0:3000/'
-		else
-			redirect_to 'http://0.0.0.0:3000/parsers'
-		end
-	end
-	
+  def create
+    user = User.find_by(email: params[:session][:email].downcase)
+    if user && user.authenticate(params[:session][:password])
+      log_in user
+      redirect_to root_path
+      flash[:success] = "Logado com sucesso!"
+    else
+      flash.now[:danger] = 'Combinação inválida de e-mail/senha'
+      render 'new'
+    end
+  end
+
+  def destroy
+    if current_user
+      log_out
+    end
+    redirect_to login_path
+  end
+
 end
 ```
 
@@ -198,12 +207,15 @@ end
 
 * Types of routes must stay together, and ordered by name.
 ```ruby
-#company
-  		get  '/company/new' => 'companies#new', as: ‘new_company’
-  		get  '/company/:id' => 'companies#show', as:'show_company'
- 		post '/company/new' => 'companies#create', as: 'create_company'
-  		post 'company/edit' => 'companies#edit', as: 'edit_company'
-  		post '/company/update' => 'companies#update', as: 'update_company'
+#questions
+  get 'questions/humans' => 'questions#humans'
+  get 'questions/languages' => 'questions#languages'
+  get 'questions/math' => 'questions#math'
+  get 'questions/nature' => 'questions#nature'
+  get 'questions/recommended' => 'questions#recommended'
+  get 'questions/upload' => 'questions#new'
+  post 'questions/upload_questions'
+  post 'questions/upload_candidates_data'
 ```
 
 <a name="head5"></a>
@@ -217,8 +229,8 @@ end
 
 ```ruby
 # Class: comments_controller.rb.
-# Purpose: ??????.
-# Avalia Mais.
+# Purpose: esta classe tem por finalidade controlar as ações de comentarios dentro do sistema Enem Amigo.
+# Enem Amigo.
 # FGA - Universidade de Brasíilia UnB.
 ```
 
