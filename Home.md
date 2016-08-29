@@ -259,7 +259,7 @@ end
 * The lines that begin and end the comments should not have a comments at it, and the content of comment must have an tabulation regarding the ‘=begin’ and ‘=end’
 ```ruby
 =begin
-
+A collaborative work for discipline Programming Techniques of the University of Brasilia. The the project license is AGPL v3 Read.
 =end
 ```
 
@@ -292,6 +292,20 @@ end
 ###### [Summary](#summary8)
 
 * Every variable must be initialized and they should be declared when they will be used
+```ruby
+count_user = 0
+```
 * Every if statement must have an additional else statement
+```ruby
+	if @battle.save
+      new_battle_notification(@battle)
+
+      flash[:success] = "Convite enviado com sucesso!"
+      redirect_to battles_path
+    else
+      flash[:danger] = "Usuário não encontrado"
+      render 'new'
+    end
+```
 
 
