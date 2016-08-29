@@ -229,7 +229,7 @@ end
 
 ```ruby
 # Class: comments_controller.rb.
-# Purpose: esta classe tem por finalidade controlar as ações de comentarios dentro do sistema Enem Amigo.
+# Purpose: this class is designed to control the actions of comments within the Enem Friend system.
 # Enem Amigo.
 # FGA - Universidade de Brasíilia UnB.
 ```
