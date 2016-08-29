@@ -242,6 +242,9 @@ end
 
 * Comments only in English and must be started in lower case 
 * Quick comments must use  a simple ‘#’ (just for comments in a single line).
+```ruby
+#count how many online users in the system.
+```
 * Those comments that are bigger than a single line must use '=begin' to start and '=end' to finish. 
 * The lines that begin and end the comments should not have a comments at it, and the content of comment must have an tabulation regarding the ‘=begin’ and ‘=end’
 
