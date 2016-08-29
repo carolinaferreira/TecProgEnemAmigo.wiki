@@ -241,7 +241,7 @@ end
 
 ```ruby
 # Name: index
-# Explanation: This method checks all medals a user doesn't have to display in the view.
+# Objective: This method checks all medals a user doesn't have to display in the view.
 # Parameters:
 # Return: Medals a user doesn't have
 ```
