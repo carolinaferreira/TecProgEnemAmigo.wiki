@@ -9,7 +9,7 @@
 <a name="summary7"></a>
 
 ### DEFAULT STYLE PROGRAMMING
-### SUMARY
+### SUMMARY
 1. [Class, Functions and Variables Declarations](#head1)<br />
 2. [Indent Style, braces and operators](#head2)<br />
 3. [Methods](#head3)<br />
@@ -146,7 +146,7 @@ Example: CreateUsers < ActiveRecord::Migration
 ## 2. Indent Style, braces and operators:
 ###### [Summary](#summary2)
 
-* The use of braces in ruby is optional, though it might not be used in the project. In operators, all of then ‘(‘,')' , ‘{‘, '}', ‘[‘, ']' don’t use space before and after the parameter and  ‘=’, ‘<’, '>', ‘-’, ‘+’, ‘*’, ‘/’ use space before and after.
+* The use of braces in ruby is optional, but in this project we will use only on parameters. In operators, all of then ‘(‘,')' , ‘{‘, '}', ‘[‘, ']' don’t use space before and after the parameter and  ‘=’, ‘<’, '>', ‘-’, ‘+’, ‘*’, ‘/’ use space before and after.
 
 ```ruby
 def update
