@@ -228,6 +228,8 @@ end
 * There should always be the project name;
 * There should always be the college name.
 
+* Class Header
+
 ```ruby
 # Class: comments_controller.rb.
 # Purpose: This class is designed to control the actions of comments within the Enem Amigo.
@@ -235,6 +237,14 @@ end
 # FGA - Universidade de Brasíilia UnB.
 ```
 
+* Method Header
+
+```ruby
+# Name: index
+# Explanation: This method checks all medals a user doesn't have to display in the view.
+# Parameters:
+# Return: Medals a user doesn't have
+```
 
 <a name="head6"></a>
 ## 6. Comments:
@@ -243,10 +253,15 @@ end
 * Comments only in English and must be started in lower case 
 * Quick comments must use  a simple ‘#’ (just for comments in a single line).
 ```ruby
-#count how many online users in the system.
+# count how many online users in the system.
 ```
 * Those comments that are bigger than a single line must use '=begin' to start and '=end' to finish. 
 * The lines that begin and end the comments should not have a comments at it, and the content of comment must have an tabulation regarding the ‘=begin’ and ‘=end’
+```ruby
+=begin
+
+=end
+```
 
 
 <a name="head7"></a>
