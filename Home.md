@@ -45,9 +45,9 @@ end
 ### 1.2. Snake Case:** Since this is the difference that with snake case letters, and is used in the statements:
 Attributes
 ```ruby
-  has_many :active_battles
-  has_many :passive_battles
-  has_many :won_battles
+has_many :active_battles
+has_many :passive_battles
+has_many :won_battles
 ```
 
 ### 1.3. There should always be a line break after the class declaration, and before the end of the class (the last end) .
