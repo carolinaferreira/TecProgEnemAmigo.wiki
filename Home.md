@@ -27,9 +27,9 @@
 
 For declaration:
 ### 1.1. UpperCamelCase:** this change the first letter should be upper case obligatorily, normally used in the statements:
-Class name
-Name Of Enums
-Name Interfaces
+* Class name
+* Name Of Enums
+* Name Interfaces
 ```ruby
 class CompanyDenunciation < ActiveRecord::Base
 end
