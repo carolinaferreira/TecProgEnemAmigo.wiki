@@ -254,6 +254,23 @@ end
 ###### [Summary](#summary7)
 
 * Exception handling is used to prevent possible errors that may appear on the user's face. Exceptions in this project if its implementation is necessary, will be implemented in the same way as in ruby on rails using: begin, end and rescue.
+```ruby
+def create
+  @comment = Comment.new(comment_params)
+
+  begin
+    @comment.user_id = current_user.id
+    @comment.post_id = params[:post_id]
+    flash[:success] = t(:created_comment)
+
+  rescue => e
+    logger.error "comments_controller::create => exception #{e.class.name} : #{e.message}"
+    flash[:error] = "#{I18n.translate('comment.comment_create_failed')}<br/>Detailed error: #{e.message}"
+    ExceptionNotifier.deliver_exception_notification(e, self, request)
+  end
+
+end
+```
 
 <a name="head8"></a>
 ## 8. Good habits:
