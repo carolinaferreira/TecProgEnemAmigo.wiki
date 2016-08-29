@@ -259,7 +259,9 @@ end
 * The lines that begin and end the comments should not have a comments at it, and the content of comment must have an tabulation regarding the ‘=begin’ and ‘=end’
 ```ruby
 =begin
-A collaborative work for discipline Programming Techniques of the University of Brasilia. The the project license is AGPL v3 Read.
+   A collaborative work for discipline Programming Techniques of
+   the University of Brasilia. The the project license is AGPL v3
+   Read.
 =end
 ```
 
