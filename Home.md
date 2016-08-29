@@ -26,7 +26,7 @@
 ###### [Summary](#summary1)
 
 For declaration:
-### 1.1. UpperCamelCase:** this change the first letter should be upper case obligatorily, normally used in the statements:
+### 1.1. UpperCamelCase: this change the first letter should be upper case obligatorily, normally used in the statements:
 * Class name
 * Name Of Enums
 * Name Interfaces
@@ -42,7 +42,7 @@ end
 class Topic < ActiveRecord::Base
 end
 ```
-### 1.2. Snake Case:** Since this is the difference that with snake case letters, and is used in the statements:
+### 1.2. Snake Case: Since this is the difference that with snake case letters, and is used in the statements:
 Attributes
 ```ruby
 has_many :active_battles
@@ -50,7 +50,7 @@ has_many :passive_battles
 has_many :won_battles
 ```
 
-### 1.3. There should always be a line break after the class declaration, and before the end of the class (the last end) .
+### 1.3. There should always be a line break after the class declaration, and before the end of the class (the last end).
 ```ruby
 class CommentsController < ApplicationController
 
@@ -158,13 +158,14 @@ def update
       redirect_to "/questions/#{@vote.question_id}/results" 
     end 
 
- end
+end
 ```
 
 * To better read and understand the code, the use of two spaces for instructions that are related will be adopted as the standard of indentation. Each line will have a limit of 120 characters to be used.
 ```ruby
 
 class SessionsController < ApplicationController
+
   def new
     @home_page = true
   end
@@ -229,7 +230,7 @@ end
 
 ```ruby
 # Class: comments_controller.rb.
-# Purpose: this class is designed to control the actions of comments within the Enem Friend system.
+# Purpose: This class is designed to control the actions of comments within the Enem Amigo.
 # Enem Amigo.
 # FGA - Universidade de Brasíilia UnB.
 ```
